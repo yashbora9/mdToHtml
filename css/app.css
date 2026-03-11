@@ -7,16 +7,28 @@
 }
 
 :root {
-  --bg-base:     #0d1117;
-  --bg-surface:  #161b22;
-  --bg-elevated: #21262d;
-  --border:      #30363d;
+  --bg-base:      #0d1117;
+  --bg-surface:   #161b22;
+  --bg-elevated:  #21262d;
+  --border:       #30363d;
   --text-primary: #e6edf3;
   --text-muted:   #7d8590;
   --text-faint:   #484f58;
   --accent:       #4af626;
   --accent-dim:   rgba(74, 246, 38, 0.15);
   --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+[data-theme="light"] {
+  --bg-base:      #ffffff;
+  --bg-surface:   #f6f8fa;
+  --bg-elevated:  #eaeef2;
+  --border:       #d0d7de;
+  --text-primary: #1f2328;
+  --text-muted:   #57606a;
+  --text-faint:   #adbac7;
+  --accent:       #1a7f37;
+  --accent-dim:   rgba(26, 127, 55, 0.12);
 }
 
 html, body {
@@ -136,6 +148,26 @@ html, body {
   border-color: var(--accent);
 }
 
+/* Icon-only button (theme toggle) */
+.btn-icon {
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 5px 9px;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+}
+
+.btn-icon:hover {
+  background: var(--accent);
+  color: var(--bg-base);
+  border-color: var(--accent);
+}
+
 /* Toolbar separator */
 .toolbar-sep {
   width: 1px;
@@ -223,6 +255,8 @@ html, body {
   font-size: 13px;
   line-height: 1.65;
   background: var(--bg-base) !important;
+  color: var(--text-primary) !important;
+  transition: background 0.2s, color 0.2s;
 }
 
 .CodeMirror-scroll { padding: 6px 0; }
@@ -230,9 +264,13 @@ html, body {
 .CodeMirror-gutters {
   background: var(--bg-base) !important;
   border-right: 1px solid var(--border) !important;
+  transition: background 0.2s;
 }
 
 .CodeMirror-linenumber { color: var(--text-faint) !important; }
+
+/* Light mode: keep cursor dark enough to see */
+[data-theme="light"] .CodeMirror-cursor { border-left-color: var(--text-primary) !important; }
 
 /* ── Preview pane ─────────────────────────────────────── */
 

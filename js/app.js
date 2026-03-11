@@ -66,7 +66,8 @@ let fitObserver    = null;
 
 /* ── Boot ── */
 document.addEventListener('DOMContentLoaded', () => {
-  initEditor();
+  initEditor();      // editor must exist before applyAppTheme sets its CM theme
+  initAppTheme();
   initTheme();
   initPageControls();
   initExportButtons();
@@ -307,6 +308,28 @@ function updatePageCount() {
   const pages   = preview.scrollHeight / pageH;
   const display = pages < 0.05 ? '0.0' : pages.toFixed(1);
   document.getElementById('page-count').textContent = `~${display} pages`;
+}
+
+/* ── App UI theme (dark / light) ─────────────────────────────────────────── */
+
+function initAppTheme() {
+  const saved = localStorage.getItem('mdtohtml:ui-theme') ?? 'dark';
+  applyAppTheme(saved);
+
+  document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    applyAppTheme(next);
+    localStorage.setItem('mdtohtml:ui-theme', next);
+  });
+}
+
+function applyAppTheme(mode) {
+  const isLight = mode === 'light';
+  document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
+  document.getElementById('btn-theme-toggle').textContent = isLight ? '☾' : '☀';
+
+  // Swap CodeMirror theme to match
+  if (editor) editor.setOption('theme', isLight ? 'eclipse' : 'dracula');
 }
 
 /* ── Export buttons ──────────────────────────────────────────────────────── */
