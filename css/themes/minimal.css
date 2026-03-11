@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+/* APP ONLY — stripped on export */
+#preview-scroll { background: #ffffff; }
+/* /APP ONLY */
+
+.resume-preview {
+  background: #ffffff;
+  color: #111827;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 60px 72px;
+  min-height: 100%;
+}
+
+/* ── H1: Name ── */
+.resume-preview h1 {
+  color: #0a0a0a;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+  margin-bottom: 4px;
+  border: none;
+  line-height: 1.2;
+}
+
+/* ── H2: Section headings ── */
+.resume-preview h2 {
+  color: #0a0a0a;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin: 32px 0 12px;
+  padding-bottom: 8px;
+  border: none;
+  border-bottom: 2px solid #0a0a0a;
+}
+
+/* ── H3: Job titles ── */
+.resume-preview h3 {
+  color: #111827;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 16px 0 2px;
+  border: none;
+}
+
+/* ── Paragraphs ── */
+.resume-preview p {
+  color: #4b5563;
+  margin-bottom: 8px;
+}
+
+/* ── Bold ── */
+.resume-preview strong {
+  color: #111827;
+  font-weight: 600;
+}
+
+/* ── Italic (dates) ── */
+.resume-preview em {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* ── Lists ── */
+.resume-preview ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 10px;
+}
+
+.resume-preview ul li {
+  color: #4b5563;
+  padding: 2px 0 2px 18px;
+  position: relative;
+}
+
+.resume-preview ul li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: #d1d5db;
+}
+
+/* ── Horizontal rule ── */
+.resume-preview hr {
+  border: none;
+  border-top: 1px solid #f3f4f6;
+  margin: 26px 0;
+}
+
+/* ── Inline code ── */
+.resume-preview code {
+  background: #f9fafb;
+  color: #111827;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  border: 1px solid #e5e7eb;
+}
+
+/* ── Links ── */
+.resume-preview a {
+  color: #111827;
+  text-decoration: none;
+  border-bottom: 1px solid #d1d5db;
+  transition: border-color 0.15s;
+}
+
+.resume-preview a:hover { border-bottom-color: #111827; }
+
+/* ── Blockquote ── */
+.resume-preview blockquote {
+  border-left: 3px solid #e5e7eb;
+  margin: 0 0 16px;
+  padding: 4px 0 4px 18px;
+  color: #9ca3af;
+}
+
+.resume-preview blockquote p {
+  margin: 0;
+  color: #9ca3af;
+}

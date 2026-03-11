@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap');
+
+/* APP ONLY — stripped on export */
+#preview-scroll { background: #eceff4; }
+/* /APP ONLY */
+
+.resume-preview {
+  background: #eceff4;
+  color: #2e3440;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.68;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 56px 68px;
+  min-height: 100%;
+}
+
+/* ── H1: Name ── */
+.resume-preview h1 {
+  color: #2e3440;
+  font-size: 33px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  margin-bottom: 6px;
+  border: none;
+  line-height: 1.2;
+}
+
+/* ── H2: Section headings ── */
+.resume-preview h2 {
+  color: #5e81ac;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin: 30px 0 12px;
+  padding-bottom: 7px;
+  border: none;
+  border-bottom: 2px solid #5e81ac;
+}
+
+/* ── H3: Job titles ── */
+.resume-preview h3 {
+  color: #2e3440;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 16px 0 2px;
+  border: none;
+}
+
+/* ── Paragraphs ── */
+.resume-preview p {
+  color: #4c566a;
+  margin-bottom: 8px;
+}
+
+/* ── Bold ── */
+.resume-preview strong {
+  color: #2e3440;
+  font-weight: 600;
+}
+
+/* ── Italic (dates) ── */
+.resume-preview em {
+  color: #81a1c1;
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* ── Lists ── */
+.resume-preview ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 10px;
+}
+
+.resume-preview ul li {
+  color: #4c566a;
+  padding: 2px 0 2px 20px;
+  position: relative;
+}
+
+.resume-preview ul li::before {
+  content: '·';
+  position: absolute;
+  left: 2px;
+  color: #5e81ac;
+  font-size: 20px;
+  line-height: 1.2;
+  top: -1px;
+}
+
+/* ── Horizontal rule ── */
+.resume-preview hr {
+  border: none;
+  border-top: 1px solid #d8dee9;
+  margin: 26px 0;
+}
+
+/* ── Inline code ── */
+.resume-preview code {
+  background: #d8dee9;
+  color: #2e3440;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: 'DM Mono', monospace;
+}
+
+/* ── Links ── */
+.resume-preview a {
+  color: #5e81ac;
+  text-decoration: none;
+  border-bottom: 1px solid #88c0d0;
+  transition: border-color 0.15s;
+}
+
+.resume-preview a:hover { border-bottom-color: #5e81ac; }
+
+/* ── Blockquote ── */
+.resume-preview blockquote {
+  border-left: 3px solid #5e81ac;
+  margin: 0 0 16px;
+  padding: 6px 0 6px 18px;
+  color: #7b8898;
+}
+
+.resume-preview blockquote p {
+  margin: 0;
+  color: #7b8898;
+}

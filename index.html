@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mdToHtml — Resume Builder</title>
+
+  <link rel="stylesheet" href="css/app.css" />
+
+  <!-- CodeMirror 5 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css" />
+
+  <!-- Active preview theme (swapped by JS) -->
+  <link id="preview-theme" rel="stylesheet" href="css/themes/terminal.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Toolbar ── -->
+    <header id="toolbar">
+      <div class="brand">
+        <span class="cursor">▮</span>
+        <span class="brand-name">mdToHtml</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-tagline">resume builder</span>
+      </div>
+
+      <div class="controls">
+        <label class="control-label" for="theme-select">theme:</label>
+        <select id="theme-select">
+          <option value="terminal">terminal</option>
+          <option value="minimal">minimal</option>
+          <option value="elegant">elegant</option>
+          <option value="nordic">nordic</option>
+        </select>
+
+        <div class="toolbar-sep"></div>
+
+        <select id="paper-select" title="Paper size">
+          <option value="a4">A4</option>
+          <option value="letter">Letter</option>
+        </select>
+
+        <div class="btn-group">
+          <button id="btn-lines"   class="btn-toggle" title="Show page boundary lines">lines</button>
+          <button id="btn-fit"     class="btn-toggle" title="Scale preview to fit page width">fit</button>
+          <button id="btn-compact" class="btn-toggle" title="Reduce spacing to fit one page">compact</button>
+        </div>
+
+        <div class="toolbar-sep"></div>
+
+        <div class="btn-group">
+          <button id="btn-copy"     title="Copy standalone HTML to clipboard">⎘ copy html</button>
+          <button id="btn-download" title="Download as .html file">↓ download</button>
+          <button id="btn-pdf"      title="Print / save as PDF">⎙ pdf</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Workspace ── -->
+    <main id="workspace">
+
+      <div id="editor-pane" class="pane">
+        <div class="pane-header">
+          <span class="pane-title">● markdown</span>
+          <span id="save-indicator" class="save-indicator">saved</span>
+        </div>
+        <textarea id="editor"></textarea>
+      </div>
+
+      <div id="divider" title="Drag to resize"></div>
+
+      <div id="preview-pane" class="pane">
+        <div class="pane-header">
+          <span class="pane-title">● preview</span>
+          <span id="theme-badge" class="theme-badge">terminal</span>
+        </div>
+        <div id="preview-scroll">
+          <div id="preview-zoom-wrapper">
+            <div id="page-overlay" aria-hidden="true"></div>
+            <div id="preview" class="resume-preview"></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ── Status bar ── -->
+    <footer id="statusbar">
+      <span id="word-count">0 words</span>
+      <span class="sep">·</span>
+      <span id="char-count">0 chars</span>
+      <span class="sep">·</span>
+      <span id="page-count">~0.0 pages</span>
+      <span class="sep">·</span>
+      <span>auto-save enabled</span>
+    </footer>
+
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/markdown/markdown.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/continuelist.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@11/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+
+  <!-- App -->
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

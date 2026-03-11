@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+/* APP ONLY — stripped on export */
+#preview-scroll { background: #0d1117; }
+/* /APP ONLY */
+
+.resume-preview {
+  background: #0d1117;
+  color: #8b949e;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  font-size: 13px;
+  line-height: 1.75;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 52px 60px;
+  min-height: 100%;
+}
+
+/* ── H1: Name ── */
+.resume-preview h1 {
+  color: #4af626;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  border: none;
+  padding: 0;
+  line-height: 1.2;
+}
+
+.resume-preview h1::before {
+  content: '$ ';
+  color: #484f58;
+  font-weight: 400;
+}
+
+/* ── H2: Section headings ── */
+.resume-preview h2 {
+  color: #4af626;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin: 36px 0 14px;
+  padding-bottom: 8px;
+  border: none;
+  border-bottom: 1px dashed #21262d;
+}
+
+.resume-preview h2::before {
+  content: '## ';
+  color: #30363d;
+}
+
+/* ── H3: Job titles ── */
+.resume-preview h3 {
+  color: #e6edf3;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 18px 0 3px;
+  border: none;
+  padding: 0;
+}
+
+.resume-preview h3::before {
+  content: '→ ';
+  color: #4af626;
+}
+
+/* ── Paragraphs ── */
+.resume-preview p {
+  color: #8b949e;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+/* ── Bold ── */
+.resume-preview strong {
+  color: #e6edf3;
+  font-weight: 600;
+}
+
+/* ── Italic (dates) ── */
+.resume-preview em {
+  color: #7d8590;
+  font-style: normal;
+}
+
+.resume-preview em::before { content: '['; color: #484f58; }
+.resume-preview em::after  { content: ']'; color: #484f58; }
+
+/* ── Lists ── */
+.resume-preview ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 10px;
+}
+
+.resume-preview ul li {
+  color: #8b949e;
+  padding: 2px 0 2px 22px;
+  position: relative;
+}
+
+.resume-preview ul li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: #4af626;
+}
+
+/* ── Horizontal rule ── */
+.resume-preview hr {
+  border: none;
+  border-top: 1px dashed #21262d;
+  margin: 28px 0;
+}
+
+/* ── Inline code ── */
+.resume-preview code {
+  background: #161b22;
+  color: #4af626;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 12px;
+  border: 1px solid #21262d;
+}
+
+/* ── Links ── */
+.resume-preview a {
+  color: #4af626;
+  text-decoration: none;
+  border-bottom: 1px solid #2d5c18;
+  transition: border-color 0.15s;
+}
+
+.resume-preview a:hover { border-bottom-color: #4af626; }
+
+/* ── Blockquote (contact / tagline) ── */
+.resume-preview blockquote {
+  border-left: 2px solid #4af626;
+  margin: 0 0 16px;
+  padding: 6px 0 6px 18px;
+  color: #7d8590;
+}
+
+.resume-preview blockquote p {
+  margin: 0;
+  color: #7d8590;
+}

@@ -1,0 +1,356 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-base:     #0d1117;
+  --bg-surface:  #161b22;
+  --bg-elevated: #21262d;
+  --border:      #30363d;
+  --text-primary: #e6edf3;
+  --text-muted:   #7d8590;
+  --text-faint:   #484f58;
+  --accent:       #4af626;
+  --accent-dim:   rgba(74, 246, 38, 0.15);
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ── Toolbar ──────────────────────────────────────────── */
+
+#toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  height: 46px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.cursor {
+  color: var(--accent);
+  font-size: 15px;
+  animation: blink 1.1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.brand-name {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.brand-sep    { color: var(--text-faint); }
+.brand-tagline { color: var(--text-muted); font-size: 12px; }
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.control-label {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+#theme-select {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+#theme-select:hover,
+#theme-select:focus { border-color: var(--accent); }
+
+.btn-group {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-group button {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 5px 13px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
+  white-space: nowrap;
+}
+
+.btn-group button:hover {
+  background: var(--accent);
+  color: var(--bg-base);
+  border-color: var(--accent);
+}
+
+.btn-group button:active { transform: scale(0.96); }
+
+/* Toggle buttons (lines / fit / compact) */
+.btn-toggle.active {
+  background: var(--accent);
+  color: var(--bg-base);
+  border-color: var(--accent);
+}
+
+/* Toolbar separator */
+.toolbar-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* Paper select — same style as theme-select */
+#paper-select {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+#paper-select:hover,
+#paper-select:focus { border-color: var(--accent); }
+
+/* ── Workspace ────────────────────────────────────────── */
+
+#workspace {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+#editor-pane  { width: 50%; }
+#preview-pane { flex: 1; }
+
+.pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  height: 32px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.pane-title {
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.save-indicator {
+  font-size: 11px;
+  color: var(--accent);
+  transition: color 0.25s;
+}
+
+.save-indicator.saving { color: #e3b341; }
+
+.theme-badge {
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid rgba(74, 246, 38, 0.25);
+}
+
+/* ── CodeMirror overrides ─────────────────────────────── */
+
+.CodeMirror {
+  height: 100% !important;
+  font-family: var(--font-mono) !important;
+  font-size: 13px;
+  line-height: 1.65;
+  background: var(--bg-base) !important;
+}
+
+.CodeMirror-scroll { padding: 6px 0; }
+
+.CodeMirror-gutters {
+  background: var(--bg-base) !important;
+  border-right: 1px solid var(--border) !important;
+}
+
+.CodeMirror-linenumber { color: var(--text-faint) !important; }
+
+/* ── Preview pane ─────────────────────────────────────── */
+
+#preview-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+#preview-zoom-wrapper {
+  position: relative;
+  /* width / transform-origin set by JS in fit mode */
+}
+
+#preview { min-height: 100%; }
+
+/* ── Fit mode: paper shadow ───────────────────────────── */
+
+#preview-zoom-wrapper.fit-mode {
+  margin: 24px auto;
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Page boundary overlay ────────────────────────────── */
+
+#page-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.page-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px dashed rgba(230, 80, 70, 0.55);
+}
+
+.page-line::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 10px;
+  top: 3px;
+  font-size: 9.5px;
+  font-family: var(--font-mono);
+  color: rgba(230, 80, 70, 0.55);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* ── Compact mode overrides (theme-agnostic) ──────────── */
+
+.resume-preview.compact {
+  font-size: 0.88em !important;
+  line-height: 1.5  !important;
+  padding-top:    32px !important;
+  padding-bottom: 32px !important;
+}
+
+.resume-preview.compact h2 {
+  margin-top:    20px !important;
+  margin-bottom:  8px !important;
+}
+
+.resume-preview.compact h3 {
+  margin-top:    10px !important;
+  margin-bottom:  2px !important;
+}
+
+.resume-preview.compact p  { margin-bottom: 5px !important; }
+.resume-preview.compact ul { margin: 4px 0 6px !important; }
+.resume-preview.compact hr { margin: 14px 0  !important; }
+
+/* ── Divider ──────────────────────────────────────────── */
+
+#divider {
+  width: 4px;
+  background: var(--border);
+  cursor: col-resize;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+#divider:hover,
+#divider.dragging { background: var(--accent); }
+
+/* ── Status bar ───────────────────────────────────────── */
+
+#statusbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  height: 26px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.sep { color: var(--text-faint); }
+
+/* ── Scrollbars ───────────────────────────────────────── */
+
+::-webkit-scrollbar              { width: 6px; height: 6px; }
+::-webkit-scrollbar-track        { background: transparent; }
+::-webkit-scrollbar-thumb        { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover  { background: var(--text-faint); }
+
+/* ── Responsive ───────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  #workspace    { flex-direction: column; }
+  #editor-pane  { width: 100%; height: 50%; }
+  #divider      { width: 100%; height: 4px; cursor: row-resize; }
+}
